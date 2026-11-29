@@ -89,6 +89,40 @@ function moveToCard(card) {
 
 
 
+// 이전 / 다음 카드 순환 이동
+function moveByCard(direction) {
+    const cards = [...track.children];
+    const currentCard = getCenterCard();
+
+    if (!currentCard) return;
+
+    let index = cards.indexOf(currentCard);
+    const count = originalCards.length;
+
+    // 이전 방향: 왼쪽 경계에 접근하면 복제 영역으로 보정
+    if (direction === -1 && index <= 2) {
+        index += count;
+        position -= loopDistance;
+        track.style.transform = `translateX(${position}px)`;
+    }
+
+    // 다음 방향: 오른쪽 경계에 접근하면 원본 영역으로 보정
+    if (direction === 1 && index >= count + 2) {
+        index -= count;
+        position += loopDistance;
+        track.style.transform = `translateX(${position}px)`;
+    }
+
+    // 보정된 위치에서 카드 한 칸 이동
+    const targetCard = cards[index + direction];
+
+    moveToCard(targetCard);
+}
+
+
+
+
+
 function moveTrack(deltaTime) {
     position -= speed * deltaTime;
 
@@ -117,25 +151,16 @@ function animate(currentTime) {
 
 }
 
-
 // 5. 애니메이션 시작
 requestAnimationFrame(animate);
 
+
+
+
 pauseButton.addEventListener('click', () => {
     isPaused = !isPaused;
+    updatePauseButton();
 
-    // 버튼 안의 이미지 찾아오기
-    const pauseIcon = pauseButton.querySelector('img');
-
-    // 현재 상태에 따라 이미지 변경
-    pauseIcon.src = isPaused
-        ? 'img/player-play.svg'
-        : 'img/player-pause.svg';
-
-    pauseButton.setAttribute(
-        'aria-label',
-        isPaused ? '재생' : '일시정지'
-    );
     // 추가: 자동 롤링 재개 시 선택 상태 초기화
     if (!isPaused) {
         track.querySelectorAll('.is-selected').forEach((card) => {
@@ -144,22 +169,35 @@ pauseButton.addEventListener('click', () => {
     }
 });
 
+
+
+function updatePauseButton() {
+    const pauseIcon = pauseButton.querySelector('img');
+
+    pauseIcon.src = isPaused
+        ? 'img/player-play.svg'
+        : 'img/player-pause.svg';
+
+    pauseButton.setAttribute(
+        'aria-label',
+        isPaused ? '재생' : '일시정지'
+    );
+}
+
+
+
 prevButton.addEventListener('click', () => {
     isPaused = true;
+    updatePauseButton();
 
-    const currentCard = getCenterCard();
-    const prevCard = currentCard?.previousElementSibling;
-
-    moveToCard(prevCard);
+    moveByCard(-1);
 });
 
 nextButton.addEventListener('click', () => {
     isPaused = true;
+    updatePauseButton();
 
-    const currentCard = getCenterCard();
-    const nextCard = currentCard?.nextElementSibling;
-
-    moveToCard(nextCard);
+    moveByCard(1);
 });
 
 
