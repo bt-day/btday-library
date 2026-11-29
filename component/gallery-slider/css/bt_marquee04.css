@@ -56,10 +56,17 @@
     gap: var(--bt-space-8);
 }
 
+.bt-short-player button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
 .bt-short-viewport {
     width: min(100%, 1200px);
     margin-inline: auto;
-    padding-inline: 30px;
+    padding: 12px 30px;
     overflow: hidden;
 }
 
@@ -67,6 +74,8 @@
     display: flex;
     gap: var(--bt-space-32);
     width: max-content;
+
+
 }
 
 .bt-short-track li {
@@ -76,6 +85,22 @@
     display: flex;
     flex-direction: column;
 }
+
+
+/* 카드 Hover 확대 효과 */
+.bt-short-track>li {
+    transition:
+        scale 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .bt-short-track>li:hover {
+        scale: 1.03;
+        z-index: 2;
+    }
+}
+
 
 
 .bt-short-visual {
@@ -118,6 +143,30 @@
     font-weight: var(--bt-font-weight-regular);
     line-height: var(--bt-line-height-tight);
 }
+
+
+
+/* 수동 탐색 시 선택 카드 표시 */
+.bt-short-track>li {
+    position: relative;
+}
+
+.bt-short-track>li.is-selected::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid #1a1a1a;
+    border-radius: 16px;
+    pointer-events: none;
+    box-sizing: border-box;
+    z-index: 1;
+}
+
+
+
+
+
+
 
 
 
