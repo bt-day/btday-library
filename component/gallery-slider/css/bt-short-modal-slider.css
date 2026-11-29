@@ -147,7 +147,7 @@
 
 
 /* 수동 탐색 시 선택 카드 표시 */
-.bt-short-track>li {
+.bt-short-track li {
     position: relative;
     cursor: pointer;
 }
