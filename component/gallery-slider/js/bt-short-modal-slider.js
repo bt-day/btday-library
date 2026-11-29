@@ -60,6 +60,7 @@ function closeModal() {
 
 // 카드 클릭 → 모달 열기
 track.addEventListener('click', (event) => {
+
     const clickedCard = event.target.closest('li');
 
     if (!clickedCard) return;
