@@ -37,6 +37,8 @@
 
         <!-- 페이지 전용 CSS : 인덱스 -->
         <link rel="stylesheet" href="bt_css/bt_pages/bt_library.css">
+        <link rel="stylesheet" href="bt_css/bt_pages/bt-marquee-vertical.css">
+        <link rel="stylesheet" href="bt_css/bt_pages/bt-short-modal-slider.css">
 
         <!-- Main Visual Gallery -->
         <script src="bt_js/bt-gallery.js" defer></script>
@@ -92,21 +94,215 @@
                 </div>
             </main>
 
-            <section class="bt-marquee" aria-label="Featured works">
-                <div class="bt-marquee-title">
+            <section class="bt-marquee-horizontal" aria-label="Featured works">
+                <div class="bt-marquee-horizontal-title">
                     <h3>Selected Works</h3>
                     <p>A collection of creative projects across web design, digital campaigns, and product experiences.
                     </p>
                 </div>
-                <div class="bt-marquee__viewport">
-                    <div class="bt-marquee__track">
+                <div class="bt-marquee-horizontal__viewport">
+                    <div class="bt-marquee-horizontal__track">
                     </div>
+                </div>
+            </section>
+
+            <section class="bt-marquee-ptgroup">
+                <div class="bt-marquee-ptgroup-inner">
+                    <section class="bt-marquee" aria-label="Featured works">
+                        <div class="bt-marquee-title">
+                            <h3>Selected Works</h3>
+                            <p>A collection of creative projects across web design, digital campaigns, and product
+                                experiences.
+                            </p>
+                        </div>
+                        <div class="bt-marquee__body">
+                            <div class="bt-marquee__controls">
+                                <button type="button" class="bt-marquee-prev" aria-label="위로 이동">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="icon icon-tabler icons-tabler-outline icon-tabler-circle-chevron-left">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                        <path d="M13 15l-3 -3l3 -3" />
+                                        <path d="M21 12a9 9 0 1 0 -18 0a9 9 0 0 0 18 0" />
+                                    </svg>
+                                </button>
+                                <button type="button" class="bt-marquee-play" aria-label="일시정지">
+                                    <svg xmlns="http://www.w3.org/2000/svg" hidden width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class=" bt-marquee-icon-play icon icon-tabler icons-tabler-outline icon-tabler-circle-play">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                        <path
+                                            d="M9 9.003a1 1 0 0 1 1.517 -.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997a1 1 0 0 1 -1.517 -.86v-5.993" />
+                                        <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                                    </svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class=" bt-marquee-icon-pause icon icon-tabler icons-tabler-outline icon-tabler-player-pause">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                        <path
+                                            d="M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12" />
+                                        <path
+                                            d="M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12" />
+                                    </svg>
+                                </button>
+                                <button type="button" class="bt-marquee-next" aria-label="아래로 이동">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="icon icon-tabler icons-tabler-outline icon-tabler-circle-chevron-right">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                        <path d="M11 9l3 3l-3 3" />
+                                        <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="bt-marquee__viewport">
+                                <div class="bt-marquee__track">
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+                    <section class="bt-short-ms">
+                        <div class="bt-short-header">
+                            <div class="bt-short-title">
+                                <h3>쇼츠 모달 슬라이더 작업</h3>
+                                <p>쇼츠 모달 슬라이더 적용 작업 입니다.</p>
+                            </div>
+                            <div class="bt-short-player">
+                                <button type="button" class="bt-short-prev" aria-label="이전 영상"><img
+                                        src="bt_assets/icon-svg/circle-arrow-left.svg" alt="" /></button>
+                                <button type="button" class="bt-short-pause" aria-label="일시정지"><img
+                                        src="bt_assets/icon-svg/player-pause.svg" alt="" /></button>
+                                <button type="button" class="bt-short-next" aria-label="다음 영상"><img
+                                        src="bt_assets/icon-svg/circle-arrow-right.svg" alt="" /></button>
+                            </div>
+                        </div>
+                        <div class="bt-short-viewport">
+                            <ul class="bt-short-track">
+                                <li>
+                                    <div class="bt-short-visual">
+                                        <video class="bt-short-video" playsinline autoplay muted loop preload="metadata"
+                                            poster="images/video-poster01.jpg">
+                                            <source
+                                                src="https://bt-day.github.io/btday-library/component/gallery-slider/video/bt-sh01.mp4"
+                                                type="video/mp4">
+                                            브라우저가 동영상 재생을 지원하지 않습니다.
+                                        </video>
+                                    </div>
+                                    <div class="bt-short-conts">
+                                        <h3>BTDAY UI Showcase</h3>
+                                        <p>Responsive UI & Interaction</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="bt-short-visual">
+                                        <iframe class="bt-short-video"
+                                            src="https://www.youtube.com/embed/d3Bnfcz1xxk?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=d3Bnfcz1xxk"
+                                            title="BTDAY Shorts" allow="autoplay; encrypted-media; picture-in-picture"
+                                            allowfullscreen>
+                                        </iframe>
+                                        <div class="bt-short-click-layer" aria-hidden="true"></div>
+                                    </div>
+                                    <div class="bt-short-conts">
+                                        <h3>Figma Design System</h3>
+                                        <p>Auto Layout & Components</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="bt-short-visual">
+                                        <iframe class="bt-short-video"
+                                            src="https://www.youtube.com/embed/UtepPvmvoRU?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=UtepPvmvoRU"
+                                            title="BTDAY Shorts" allow="autoplay; encrypted-media; picture-in-picture"
+                                            allowfullscreen>
+                                        </iframe>
+                                        <div class="bt-short-click-layer" aria-hidden="true"></div>
+                                    </div>
+                                    <div class="bt-short-conts">
+                                        <h3>Creative Web Design</h3>
+                                        <p>Branding & Visual Experience</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="bt-short-visual">
+                                        <iframe class="bt-short-video"
+                                            src="https://www.youtube.com/embed/y4DnsCzJTRQ?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=y4DnsCzJTRQ"
+                                            title="BTDAY Shorts" allow="autoplay; encrypted-media; picture-in-picture"
+                                            allowfullscreen>
+                                        </iframe>
+                                        <div class="bt-short-click-layer" aria-hidden="true"></div>
+                                    </div>
+                                    <div class="bt-short-conts">
+                                        <h3>Vanilla JS Interaction</h3>
+                                        <p>Motion & Interactive UI</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="bt-short-visual">
+                                        <iframe class="bt-short-video"
+                                            src="https://www.youtube.com/embed/y4DnsCzJTRQ?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=y4DnsCzJTRQ"
+                                            title="BTDAY Shorts" allow="autoplay; encrypted-media; picture-in-picture"
+                                            allowfullscreen>
+                                        </iframe>
+                                        <div class="bt-short-click-layer" aria-hidden="true"></div>
+                                    </div>
+                                    <div class="bt-short-conts">
+                                        <h3>Modern Web Publishing</h3>
+                                        <p>HTML, CSS & Responsive Design</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
                 </div>
             </section>
 
             <!-- Footer Include 삽입 위치 -->
             <div id="bt-footer-include"></div>
 
+        </div>
+
+        <!-- Shorts Video Modal -->
+        <div class="bt-short-modal" id="bt-short-modal" role="dialog" aria-modal="true" aria-label="영상 시청" hidden>
+            <div class="bt-short-modal__panel">
+                <button type="button" class="bt-short-modal__close" aria-label="영상 닫기">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <div class="bt-short-modal__media">
+                </div>
+                <div class="bt-short-modal-ctnms">
+                    <div class="bt-short-modal-controll-title">
+                        <h3>BTDAY Shorts Showcase</h3>
+                        <p>Responsive UI & Interaction</p>
+                    </div>
+                    <div class="bt-short-modal-ctns">
+                        <button type="button" class="bt-short-modal__prev" aria-label="이전 영상">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="icon icon-tabler icons-tabler-outline icon-tabler-circle-chevron-left">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M13 15l-3 -3l3 -3" />
+                                <path d="M21 12a9 9 0 1 0 -18 0a9 9 0 0 0 18 0" />
+                            </svg>
+                        </button>
+                        <div class="bt-short-modal-ctns-no">01 / 05</div>
+                        <button type="button" class="bt-short-modal__next" aria-label="다음 영상">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="icon icon-tabler icons-tabler-outline icon-tabler-circle-chevron-right">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M11 9l3 3l-3 3" />
+                                <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
 
 
@@ -118,7 +314,9 @@
         <script src="bt_js/bt-index-search.js"></script>
 
         <!-- Rolling Marquee -->
-        <script src="bt_js/bt-marquee.js"></script>
+        <script src="bt_js/bt-marquee-vertical.js"></script>
+        <script src="bt_js/bt-short-modal-slider.js"></script>
+        <script src="bt_js/bt-marquee-horizontal.js"></script>
 
     </body>
 
