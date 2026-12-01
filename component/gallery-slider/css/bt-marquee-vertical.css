@@ -1,0 +1,288 @@
+/*   뷰티데이 라이브러리  marquee03  */
+
+
+
+/*   하단 bt-marquee 슬라이더   */
+.bt-marquee {
+    width: min(calc(100% - 40px), 362px);
+    margin-inline: auto;
+    margin-top: 60px;
+    height: auto;
+    padding-block: 60px;
+
+    /* 백그라운드 지정 */
+    background-color: rgba(174, 174, 173, 0.3);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--bt-space-32);
+
+    z-index: 2;
+}
+
+.bt-marquee-title {
+    width: min(calc(100% - 60px), 360px);
+    margin-inline: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--bt-space-6);
+}
+
+.bt-marquee-title h3 {
+    font-size: var(--bt-font-size-20);
+    font-weight: var(--bt-font-weight-black);
+    line-height: var(--bt-line-height-tight);
+}
+
+.bt-marquee-title p {
+    text-align: left;
+    font-size: var(--bt-font-size-14);
+    font-weight: var(--bt-font-weight-regular);
+    line-height: var(--bt-line-height-tight);
+}
+
+
+.bt-marquee__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 52px;
+    grid-template-rows: auto;
+    align-items: center;
+}
+
+
+.bt-marquee__viewport {
+    position: relative;
+    /* 추가: 가상요소 위치 기준 */
+
+    width: min(100%, 360px);
+    height: 348px;
+    /* 추가: 카드 3개 노출 기준 */
+    box-sizing: border-box;
+    /* 추가: padding 포함 높이 계산 */
+
+    margin-inline: auto;
+    overflow: hidden;
+    padding-block: 8px;
+    clip-path: inset(0 16px);
+
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+}
+
+.bt-marquee__viewport::before,
+.bt-marquee__viewport::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.8);
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* PC: 마우스를 올리면 세로 롤링 일시정지 */
+@media (hover: hover) and (pointer: fine) {
+    .bt-marquee__viewport:hover .bt-marquee__track {
+        animation-play-state: paused;
+    }
+}
+
+/* 카드 링크에 키보드 포커스가 들어오면 정지 */
+.bt-marquee:has(.bt-marquee__link:focus-visible) .bt-marquee__track {
+    animation-play-state: paused;
+}
+
+/* 상단 */
+.bt-marquee__viewport::before {
+    top: 0;
+}
+
+/* 하단 */
+.bt-marquee__viewport::after {
+    bottom: 0;
+}
+
+
+.bt-marquee__track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--bt-space-16);
+}
+
+@keyframes bt-marquee-vertical-scroll {
+    from {
+        transform: translateY(calc(-1 * var(--bt-marquee-distance, 0px)));
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+
+.bt-marquee__link {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--bt-space-16);
+    background-color: #fff;
+    padding: 20px 20px;
+    box-sizing: border-box;
+    border-radius: 14px;
+
+    overflow: hidden;
+    transition: transform 250ms ease;
+}
+
+.bt-marquee__link:hover {
+    transform: translateY(-5px);
+}
+
+.bt-marquee__link:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: -2px;
+}
+
+.bt-marquee__item {
+    width: clamp(20rem, calc(62vw + 1rem), 26rem);
+}
+
+.bt-marquee__media {
+    display: block;
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+}
+
+.bt-marquee__conts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--bt-space-6);
+
+}
+
+.bt-marquee__conts h3 {
+    font-size: var(--bt-font-size-13);
+    font-weight: var(--bt-font-weight-black);
+    line-height: var(--bt-line-height-tight);
+}
+
+.bt-marquee__conts p {
+    font-size: var(--bt-font-size-11);
+    font-weight: var(--bt-font-weight-regular);
+    line-height: var(--bt-line-height-tight);
+}
+
+
+.bt-marquee__controls {
+    grid-column: 2;
+    grid-row: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: flex-start;
+    align-self: center;
+
+    gap: var(--bt-space-6);
+}
+
+.bt-marquee-prev {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+}
+
+.bt-marquee-next {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+}
+
+.bt-marquee-prev,
+.bt-marquee-next,
+.bt-marquee-play {
+    color: #fff;
+}
+
+.bt-marquee-prev svg,
+.bt-marquee-next svg,
+.bt-marquee-play svg {
+    width: 32px;
+    height: 32px;
+}
+
+/* 기존 왼쪽 화살표 → 아래쪽 */
+.bt-marquee-prev svg {
+    transform: rotate(90deg);
+}
+
+/* 기존 오른쪽 화살표 → 위쪽 */
+.bt-marquee-next svg {
+    transform: rotate(90deg);
+}
+
+
+.bt-marquee-play svg[hidden] {
+    display: none;
+}
+
+
+
+
+/*  미디어쿼리 분기  */
+@media (max-width: 430px) {
+    .bt-marquee__body {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        gap: var(--bt-space-12);
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .bt-marquee__controls {
+        grid-column: 1;
+        grid-row: 1;
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .bt-marquee-prev,
+    .bt-marquee__viewport,
+    .bt-marquee-next {
+        grid-column: 1;
+    }
+
+    .bt-marquee-prev {
+        grid-row: 1;
+        justify-self: center;
+    }
+
+    .bt-marquee__viewport {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .bt-marquee-next {
+        grid-row: 3;
+        justify-self: center;
+    }
+}
+
+
+
+/*  섹션 종료  */
