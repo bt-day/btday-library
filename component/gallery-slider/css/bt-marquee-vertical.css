@@ -88,17 +88,7 @@
     pointer-events: none;
 }
 
-/* PC: 마우스를 올리면 세로 롤링 일시정지 */
-@media (hover: hover) and (pointer: fine) {
-    .bt-marquee__viewport:hover .bt-marquee__track {
-        animation-play-state: paused;
-    }
-}
 
-/* 카드 링크에 키보드 포커스가 들어오면 정지 */
-.bt-marquee:has(.bt-marquee__link:focus-visible) .bt-marquee__track {
-    animation-play-state: paused;
-}
 
 /* 상단 */
 .bt-marquee__viewport::before {
@@ -117,17 +107,6 @@
     align-items: center;
     gap: var(--bt-space-16);
 }
-
-@keyframes bt-marquee-vertical-scroll {
-    from {
-        transform: translateY(calc(-1 * var(--bt-marquee-distance, 0px)));
-    }
-
-    to {
-        transform: translateY(0);
-    }
-}
-
 
 .bt-marquee__link {
     display: flex;
@@ -198,17 +177,6 @@
     gap: var(--bt-space-6);
 }
 
-.bt-marquee-prev {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
-}
-
-.bt-marquee-next {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: center;
-}
 
 .bt-marquee-prev,
 .bt-marquee-next,
@@ -244,14 +212,11 @@
 /*  미디어쿼리 분기  */
 @media (max-width: 430px) {
     .bt-marquee__body {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto;
-        gap: var(--bt-space-12);
-
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
+        gap: var(--bt-space-12);
     }
 
     .bt-marquee__controls {
@@ -259,12 +224,6 @@
         grid-row: 1;
         flex-direction: row;
         justify-content: center;
-    }
-
-    .bt-marquee-prev,
-    .bt-marquee__viewport,
-    .bt-marquee-next {
-        grid-column: 1;
     }
 
     .bt-marquee-prev {
