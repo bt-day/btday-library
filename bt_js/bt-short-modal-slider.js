@@ -218,7 +218,7 @@ modalNextButton.addEventListener('click', () => {
 // 2. 현재 이동 위치를 저장해
 let position = 0;
 // 추가
-const speed = 36;       // 초당 이동 거리: 60px
+const speed = 30;       // 초당 이동 거리: 60px
 let lastTime = null;     // 직전 프레임의 시간
 let isPaused = false;
 let isHovered = false;
@@ -273,8 +273,8 @@ function moveToCard(card) {
 
     position += viewportCenter - cardCenter;
 
-    /* track.style.transform = `translateX(${position}px)`; */
-    track.style.transform = `translateX(${Math.round(position)}px)`;
+    track.style.transform = `translateX(${position}px)`;
+
 
     track.querySelectorAll('li').forEach((item) => {
         item.classList.remove('is-selected');
