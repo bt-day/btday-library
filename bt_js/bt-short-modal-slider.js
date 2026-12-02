@@ -273,7 +273,8 @@ function moveToCard(card) {
 
     position += viewportCenter - cardCenter;
 
-    track.style.transform = `translateX(${position}px)`;
+    /* track.style.transform = `translateX(${position}px)`; */
+    track.style.transform = `translateX(${Math.round(position)}px)`;
 
     track.querySelectorAll('li').forEach((item) => {
         item.classList.remove('is-selected');
