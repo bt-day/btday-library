@@ -362,6 +362,24 @@
     }
 }
 
+@media (max-width:768px) {
+    .bt-short-header {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--bt-space-16);
+    }
+
+    .bt-short-title h3,
+    .bt-short-title p {
+        text-align: center;
+    }
+
+    .bt-short-ms {
+        gap: var(--bt-space-12);
+    }
+}
+
+
 @media (max-width:450px) {
     .bt-short-ms {
         width: min(calc(100% - 40px), 1200px);
