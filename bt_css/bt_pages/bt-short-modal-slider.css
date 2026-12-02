@@ -39,13 +39,13 @@
 }
 
 .bt-short-title h3 {
-    font-size: clamp(var(--bt-font-size-16), calc(1.7vw + 0.7rem), var(--bt-font-size-20));
+    font-size: var(--bt-font-size-20);
     font-weight: var(--bt-font-weight-black);
     line-height: var(--bt-line-height-tight);
 }
 
 .bt-short-title p {
-    font-size: clamp(var(--bt-font-size-12), calc(1.5vw + 0.7rem), var(--bt-font-size-14));
+    font-size: var(--bt-font-size-14);
     font-weight: var(--bt-font-weight-regular);
     line-height: var(--bt-line-height-tight);
 }
