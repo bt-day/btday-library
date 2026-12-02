@@ -174,10 +174,8 @@ form {
     height: 25px;
 }
 
-
 .bt-hero {
     flex: 1 1 40%;
-
     min-height: 240px;
     /* 추가: 텍스트 그룹 높이 확보 */
 
@@ -207,7 +205,6 @@ form {
 }
 
 
-
 /* 슬라이더 프로그레스 지정 */
 .bt-slider-progress {
     width: min(82%, 364px);
@@ -230,7 +227,6 @@ form {
     background-color: rgba(255, 255, 255, .4);
 }
 
-
 .bt-slider-progress__bar {
     display: block;
     width: 100%;
@@ -241,7 +237,6 @@ form {
     transform: scaleX(0);
     transform-origin: left center;
 }
-
 
 
 
@@ -263,7 +258,6 @@ form {
     display: flex;
     flex-direction: column;
     gap: var(--bt-space-32);
-
     z-index: 2;
 }
 
@@ -291,23 +285,19 @@ form {
     line-height: var(--bt-line-height-tight);
 }
 
-
 .bt-marquee-horizontal__viewport {
     width: calc(100% - 30px);
     max-width: 1200px;
     margin-inline: auto;
     overflow: hidden;
     padding-block: 14px;
-
     /*  clip-path: inset(0 26px); */
 }
-
 
 .bt-marquee-horizontal__track {
     width: max-content;
     display: flex;
     gap: var(--bt-space-16);
-
     animation: bt-marquee-scroll 70s linear infinite;
 }
 
@@ -354,13 +344,11 @@ form {
     outline-offset: -2px;
 }
 
-
 .bt-marquee-horizontal__media {
     display: block;
     width: 60px;
     height: 60px;
     border-radius: 14px;
-
 }
 
 .bt-marquee-horizontal__conts {
@@ -368,7 +356,6 @@ form {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--bt-space-6);
-
 }
 
 .bt-marquee-horizontal__conts h3 {
@@ -408,8 +395,6 @@ form {
 }
 
 
-
-
 .bt-marquee-ptgroup {
     width: min(calc(100% - 40px), 1440px);
     margin-inline: auto;
@@ -442,18 +427,183 @@ form {
 
 
 
+.bt-marquee {
+    display: flex;
+}
 
-
-/*  미디어쿼리 분기  */
-
-@media (max-width:1200px) {
-    .bt-marquee-ptgroup-inner {
-        flex-direction: column;
-    }
+.bt-showcase-horizontal {
+    display: none;
 }
 
 
 
+/*  미디어쿼리 분기  */
+@media (max-width: 1200px) {
+    .bt-marquee-ptgroup-inner {
+        flex-direction: column;
+    }
+
+    .bt-marquee-ptgroup-inner>.bt-marquee {
+        display: none;
+    }
+
+    /* =================================
+          showcase Horizontal Marquee
+    ================================= */
+    .bt-showcase-horizontal {
+        width: min(calc(100% - 10px), 1200px);
+        margin-inline: auto;
+        height: auto;
+        padding-block: 60px;
+
+        /* 백그라운드 지정 */
+        background-color: rgba(255, 255, 255, .3);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 24px;
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--bt-space-32);
+        z-index: 2;
+    }
+
+    .bt-showcase-horizontal-title {
+        width: min(100%, 1200px);
+        margin-inline: auto;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--bt-space-6);
+    }
+
+    .bt-showcase-horizontal-title h3 {
+        font-size: var(--bt-font-size-20);
+        font-weight: var(--bt-font-weight-black);
+        line-height: var(--bt-line-height-tight);
+    }
+
+    .bt-showcase-horizontal-title p {
+        width: min(calc(100% - 30px), 1200px);
+        text-align: center;
+        font-size: var(--bt-font-size-14);
+        font-weight: var(--bt-font-weight-regular);
+        line-height: var(--bt-line-height-tight);
+    }
+
+    .bt-showcase-horizontal__viewport {
+        width: calc(100% - 30px);
+        max-width: 1200px;
+        margin-inline: auto;
+        overflow: hidden;
+        padding-block: 14px;
+        /*  clip-path: inset(0 26px); */
+    }
+
+    .bt-showcase-horizontal__track {
+        width: max-content;
+        display: flex;
+        gap: var(--bt-space-16);
+
+        animation: bt-showcase-scroll 70s linear infinite;
+    }
+
+    @keyframes bt-showcase-scroll {
+        from {
+            transform: translateX(0);
+        }
+
+        to {
+            transform: translateX(calc(-1 * var(--bt-showcase-distance, 0px)));
+        }
+    }
+
+    .bt-showcase-horizontal__viewport:hover .bt-showcase-horizontal__track,
+    .bt-showcase-horizontal:has(.bt-showcase-horizontal__link:focus-visible) .bt-showcase-horizontal__track {
+        animation-play-state: paused;
+    }
+
+    .bt-showcase-horizontal__item {
+        flex: 0 0 240px;
+    }
+
+    .bt-showcase-horizontal__link {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: var(--bt-space-16);
+        background-color: #fff;
+        padding: 20px 20px;
+        box-sizing: border-box;
+        border-radius: 14px;
+
+        overflow: hidden;
+        transition: transform 250ms ease;
+    }
+
+    .bt-showcase-horizontal__link:hover {
+        transform: translateY(-5px);
+    }
+
+    .bt-showcase-horizontal__link:focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: -2px;
+    }
+
+    .bt-showcase-horizontal__media {
+        display: block;
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+    }
+
+    .bt-showcase-horizontal__conts {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--bt-space-6);
+    }
+
+    .bt-showcase-horizontal__conts h3 {
+        font-size: var(--bt-font-size-13);
+        font-weight: var(--bt-font-weight-black);
+        line-height: var(--bt-line-height-tight);
+    }
+
+    .bt-showcase-horizontal__conts p {
+        font-size: var(--bt-font-size-11);
+        font-weight: var(--bt-font-weight-regular);
+        line-height: var(--bt-line-height-tight);
+    }
+
+    .bt-showcase-horizontal__viewport {
+        position: relative;
+    }
+
+    .bt-showcase-horizontal__viewport::before,
+    .bt-showcase-horizontal__viewport::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.8);
+        z-index: 9999;
+        pointer-events: none;
+    }
+
+    .bt-showcase-horizontal__viewport::before {
+        left: 0;
+    }
+
+    .bt-showcase-horizontal__viewport::after {
+        right: 0;
+    }
+
+}
 
 @media (max-width:1186px) {
     .bt-wrapper {
@@ -490,6 +640,10 @@ form {
         flex: 0 0 200px;
     }
 
+    .bt-showcase-horizontal__item {
+        flex: 0 0 200px;
+    }
+
     .bt-hero {
         flex: none;
         width: calc(100% - 30px);
@@ -508,6 +662,15 @@ form {
     .bt-short-title p {
         text-align: center;
     }
+
+    .bt-marquee-ptgroup-inner>.bt-marquee {
+        display: flex;
+    }
+
+    .bt-showcase-horizontal {
+        display: none;
+    }
+
 }
 
 
