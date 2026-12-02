@@ -10,7 +10,7 @@
     // 1. JSON 데이터 요청
     async function loadMarquee() {
         try {
-            const response = await fetch("bt_data/bt-marquee-data.json");
+            const response = await fetch("bt_data/bt-marquee-vertical.json");
 
             if (!response.ok) {
                 throw new Error(`JSON 요청 실패: ${response.status}`);
