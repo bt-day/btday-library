@@ -101,6 +101,10 @@
     display: flex;
     gap: var(--bt-space-32);
     width: max-content;
+
+    /* iOS Safari 이동 레이어 합성 테스트 */
+    will-change: transform;
+    backface-visibility: hidden;
 }
 
 .bt-short-track li {
