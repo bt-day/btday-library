@@ -671,6 +671,14 @@ form {
         display: none;
     }
 
+    .bt-marquee-ptgroup-inner>.bt-short-ms {
+        order: 1;
+    }
+
+    .bt-marquee-ptgroup-inner>.bt-marquee {
+        order: 2;
+    }
+
 }
 
 
