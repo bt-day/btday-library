@@ -261,6 +261,23 @@ form {
     z-index: 2;
 }
 
+.bt-marquee-horizontal__inner {
+    width: min(calc(100% - 40px), 1200px);
+    margin-inline: auto;
+    padding-block: 60px;
+
+    background-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--bt-space-32);
+}
+
+
 .bt-marquee-horizontal-title {
     width: min(100%, 1200px);
     margin-inline: auto;
