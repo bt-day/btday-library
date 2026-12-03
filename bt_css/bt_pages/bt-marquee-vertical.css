@@ -7,7 +7,7 @@
     width: min(calc(100% - 40px), 362px);
     margin-inline: auto;
     height: auto;
-    padding-block: 48px;
+    padding-block: 52px;
 
     /* 백그라운드 지정 */
     background-color: rgba(254, 255, 241, 0.3);
@@ -209,6 +209,18 @@
 
 
 /*  미디어쿼리 분기  */
+
+@media (max-width: 450px) {
+    .bt-marquee {
+        padding-block: 36px;
+    }
+}
+
+
+
+
+
+
 @media (max-width: 430px) {
     .bt-marquee__body {
         display: flex;

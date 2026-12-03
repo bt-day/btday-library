@@ -6,7 +6,7 @@
 .bt-short-ms {
     width: min(calc(100% - 40px), 810px);
     margin-inline: auto;
-    padding-block: 30px;
+    padding-block: 36px;
 
     /* 백그라운드 지정 */
     background-color: rgba(254, 255, 241, 0.3);

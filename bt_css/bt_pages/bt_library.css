@@ -4,19 +4,16 @@
 
 .bt-wrapper {
     position: relative;
-
     width: min(100%, 1920px);
     min-height: 100dvh;
     margin-inline: auto;
     padding-block: 30px;
-
 
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: var(--bt-pc-space-wrap-y);
 }
-
 
 /* Main Visual Gallery Background */
 .bt-gallery-bg {
@@ -49,7 +46,6 @@
 }*/
 
 
-
 /* 기존 콘텐츠를 배경보다 위에 배치 */
 .bt-wrapper>main,
 .bt-wrapper>footer {
@@ -74,7 +70,7 @@
 main {
     width: min(calc(100% - 40px), 1440px);
     margin-inline: auto;
-    min-height: 440px;
+    min-height: 324px;
 
     /* 백그라운드 지정 */
     background-color: rgba(255, 255, 255, .3);
@@ -86,7 +82,7 @@ main {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: var(--bt-space-48);
+    gap: var(--bt-space-24);
 }
 
 
@@ -178,7 +174,7 @@ form {
 
 .bt-hero {
     flex: 1 1 40%;
-    min-height: 240px;
+    min-height: 220px;
     /* 추가: 텍스트 그룹 높이 확보 */
 
     display: flex;
@@ -248,7 +244,7 @@ form {
     width: min(calc(100% - 40px), 1440px);
     margin-inline: auto;
     height: auto;
-    padding-block: 60px;
+    padding-block: 36px;
 
     /* 백그라운드 지정 */
     background-color: rgba(255, 255, 255, .3);
@@ -266,7 +262,7 @@ form {
 .bt-marquee-horizontal__inner {
     width: min(calc(100% - 40px), 1200px);
     margin-inline: auto;
-    padding-block: 60px;
+    padding-block: 36px;
 
     background-color: rgba(255, 255, 255, 0.3);
     backdrop-filter: blur(18px);
@@ -418,7 +414,7 @@ form {
     width: min(calc(100% - 40px), 1440px);
     margin-inline: auto;
     height: auto;
-    padding-block: 60px;
+    padding-block: 36px;
 
     /* 백그라운드 지정 */
     background-color: rgba(255, 255, 255, .3);
@@ -634,6 +630,7 @@ form {
     main {
         height: auto;
         gap: var(--bt-space-24);
+        padding-block: var(--bt-space-36);
     }
 
     .gallery-hero {
