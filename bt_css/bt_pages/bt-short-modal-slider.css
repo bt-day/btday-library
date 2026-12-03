@@ -167,12 +167,14 @@
     font-size: var(--bt-font-size-13);
     font-weight: var(--bt-font-weight-black);
     line-height: var(--bt-line-height-tight);
+    letter-spacing: -2%;
 }
 
 .bt-short-conts p {
     font-size: var(--bt-font-size-11);
     font-weight: var(--bt-font-weight-regular);
     line-height: var(--bt-line-height-tight);
+    letter-spacing: -2%;
 }
 
 /* 수동 탐색 시 선택 카드 표시 */
