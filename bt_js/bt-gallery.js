@@ -9,35 +9,49 @@ const heroTitle = document.querySelector(".bt-hero h1");
 const heroDescription = document.querySelector(".bt-hero p");
 
 
-
-
 const galleryData = [
     {
-        image: "bt_assets/images/bt-hero-gallery01-2560x1200.jpg",
+        image: "bt_assets/images/bt-msbg01.webp",
+        imageMobile: "bt_assets/images/bt-msbg01-mo.webp",
         category: "COMPONENT",
         title: "Build Better Components, Create Better Experiences.",
         description: "Reusable components designed with clear responsibility, consistent structure, and practical patterns for real-world web interfaces and modern digital experiences."
     },
     {
-        image: "bt_assets/images/bt-hero-gallery02-2560x1200.jpg",
+        image: "bt_assets/images/bt-msbg02.webp",
+        imageMobile: "bt_assets/images/bt-msbg02-mo.webp",
         category: "PATTERNS",
         title: "Smart UI Patterns, Seamless Interactions.",
         description: "Practical interaction patterns built with clear state management, intuitive behavior, and responsive design for consistent user experiences across modern websites."
     },
     {
-        image: "bt_assets/images/bt-hero-gallery03-2560x1200.jpg",
+        image: "bt_assets/images/bt-msbg03.webp",
+        imageMobile: "bt_assets/images/bt-msbg03-mo.webp",
         category: "PORTFOLIO",
         title: "Creative Works, Meaningful Experiences.",
         description: "A curated collection of design, branding, and digital projects, combining creative vision, practical execution, and real-world experience to deliver impactful visual experiences."
     },
     {
-        image: "bt_assets/images/bt-hero-gallery04-2560x1200.jpg",
+        image: "bt_assets/images/bt-msbg04.webp",
+        imageMobile: "bt_assets/images/bt-msbg04-mo.webp",
         category: "PROJECTS",
         title: "Real Projects, Practical Solutions.",
         description: "Explore real-world projects that bring design, responsive layouts, reusable components, and interactive UI patterns together into complete web experiences."
     }
 ];
 
+// PC / 모바일 배경 이미지 선택
+const mobileGalleryQuery = window.matchMedia("(max-width: 768px)");
+
+function getGalleryImage(index) {
+    const slide = galleryData[index];
+
+    if (mobileGalleryQuery.matches && slide.imageMobile) {
+        return slide.imageMobile;
+    }
+
+    return slide.image;
+}
 
 
 let currentSlide = 0;
@@ -52,7 +66,8 @@ let progressAnimation = null;
 
 
 gallerySlides[0].style.backgroundImage =
-    `url("${galleryData[0].image}")`;
+    `url("${getGalleryImage(0)}")`;
+
 
 
 function updateHeroContent(index) {
@@ -75,7 +90,8 @@ function showSlide(index) {
     const nextLayer = gallerySlides[1 - activeLayer];
 
     nextLayer.style.backgroundImage =
-        `url("${galleryData[index].image}")`;
+        `url("${getGalleryImage(index)}")`;
+
 
     // 레이어 쌓임 순서 설정
     nextLayer.style.zIndex = "1";

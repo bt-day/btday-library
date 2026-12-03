@@ -43,10 +43,12 @@
     opacity: 1;
 }
 
-/* 초기 배경 이미지 */
+/* 초기 배경 이미지
 .bt-gallery-bg__slide:first-child {
     background-image: url("../../bt_assets/images/bt-hero-gallery01-2560x1200.jpg");
-}
+}*/
+
+
 
 /* 기존 콘텐츠를 배경보다 위에 배치 */
 .bt-wrapper>main,
