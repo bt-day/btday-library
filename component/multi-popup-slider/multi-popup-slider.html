@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="뷰티데이 컴포넌트 라이브러리 개발소스 저장 사이트 입니다">
+
+        <title>멀티 팝업 작업</title>
+        <meta name="description" content="실무에 활용하는 반응형 UI 컴포넌트, JavaScript 인터랙션 및 AJAX 소스 라이브러리.">
+
+        <link rel="stylesheet" as="style" crossorigin
+            href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+
+        <!-- Foundation :: CSS -->
+        <link href="../../bt_css/bt_base/bt_reset.css" rel="stylesheet">
+        <link href="../../bt_css/bt_base/bt_common.css" rel="stylesheet">
+        <link href="../../bt_css/bt_tokens/bt_foundation_token.css" rel="stylesheet">
+
+        <!-- 페이지 전용 CSS : 인덱스 -->
+        <link rel="stylesheet" href="/component/multi-popup-slider/css/multi-popup-slider.css">
+
+        <!-- Multi Popup Slider JS -->
+        <script src="./js/multi-popup-slider.js" defer></script>
+
+    </head>
+
+    <body>
+
+        <section class="multi-popup">
+            <div class="multi-popup-gallery">
+                <div class="viewport">
+                    <div class="track">
+                        <div class="slide slide01">
+                            <img src="/component/multi-popup-slider/img/pop01.png" alt="멀티 팝업 슬라이더 배너 1">
+                        </div>
+
+                        <div class="slide slide02">
+                            <img src="/component/multi-popup-slider/img/pop02.png" alt="멀티 팝업 슬라이더 배너 2">
+                        </div>
+
+                        <div class="slide slide03">
+                            <video muted loop playsinline preload="metadata">
+                                <source src="/component/multi-popup-slider/video/pop0mv.remuxed.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                </div>
+                <div class="multi-popup-gallery-inner">
+                    <button type="button" class="multi-popup-prev" aria-label="이전 배너">
+                        <img src="/component/multi-popup-slider/img/circle-chevron-left.svg" alt="" />
+                    </button>
+                    <button type="button" class="multi-popup-next" aria-label="다음 배너">
+                        <img src="/component/multi-popup-slider/img/circle-chevron-right.svg" alt="" />
+                    </button>
+
+                    <div class="pagination">
+                        <button type="button" class="is-active" aria-label="첫 번째 배너 보기" aria-current="true">
+                            <span class="progress-fill"></span>
+                        </button>
+
+                        <button type="button" aria-label="두 번째 배너 보기">
+                            <span class="progress-fill"></span>
+                        </button>
+
+                        <button type="button" aria-label="세 번째 배너 보기">
+                            <span class="progress-fill"></span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+            <div class="close-btn-ms">
+                <div class="day-close-btn">
+                    <input type="checkbox" id="multi-popup-today">
+                    <label for="multi-popup-today">오늘 하루 열지 않기</label>
+                </div>
+                <button type="button" class="multi-popup-close">닫기</button>
+            </div>
+        </section>
+
+    </body>
+
+</html>

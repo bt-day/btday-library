@@ -1,0 +1,201 @@
+/* */
+
+/* Form 요소 공통 초기화 */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+/* Button 기본 스타일 초기화 */
+button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+/* Checkbox, Radio 기본 여백 초기화 */
+input[type="checkbox"],
+input[type="radio"] {
+    margin: 0;
+}
+
+.multi-popup {
+    width: min(100%, 448px);
+    margin-inline: auto;
+    height: auto;
+    border: 1px solid #dddddd;
+    border-radius: 24px;
+    margin-top: 60px;
+    padding-block: 24px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.multi-popup.is-closed {
+    display: none;
+}
+
+
+.multi-popup-gallery {
+    position: relative;
+    width: min(calc(100% - 30px), 402px);
+    height: auto;
+    aspect-ratio: 4 / 3;
+
+    margin-inline: auto;
+    background-color: #CEE2FE;
+    border-radius: 24px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* 노출 영역 제어 */
+.multi-popup-gallery .viewport {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* 슬라이드 가로 배치 */
+.multi-popup-gallery .track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+
+    transition: transform 0.4s ease;
+}
+
+
+/* 개별 슬라이드의 공통 크기 */
+.multi-popup-gallery .slide {
+    flex: 0 0 100%;
+    min-width: 0;
+}
+
+/* 이미지 및 영상 공통 크기 */
+.multi-popup-gallery .slide img,
+.multi-popup-gallery .slide video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.multi-popup-gallery-inner {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 26px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.multi-popup-gallery-inner button {
+    pointer-events: auto;
+}
+
+.multi-popup-prev,
+.multi-popup-next {
+    border: 0;
+    background-color: unset;
+}
+
+.multi-popup-prev img,
+.multi-popup-next img {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+
+.pagination {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+
+/* 프로그래스 페이지네이션 적용 */
+.pagination button {
+    width: 48px;
+    height: 5px;
+    border-radius: 50px;
+    background-color: rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+}
+
+.pagination .progress-fill {
+    display: block;
+    width: 0%;
+    height: 100%;
+    background-color: #fff;
+    border-radius: inherit;
+}
+
+
+.close-btn-ms {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-inline: 30px;
+}
+
+.day-close-btn {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.day-close-btn input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    accent-color: #293b62;
+    cursor: pointer;
+}
+
+.day-close-btn label {
+    cursor: pointer;
+}
+
+.close-btn-ms>button {
+    font-size: 14px;
+    font-weight: 400;
+    padding: 4px 14px;
+    background-color: #dddddd;
+    color: #1a1a1a;
+}
+
+
+
+
+
+
+
+
+/* */
