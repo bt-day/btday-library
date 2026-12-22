@@ -37,6 +37,7 @@
         <link rel="stylesheet" href="bt_css/bt_pages/bt_library.css">
         <link rel="stylesheet" href="bt_css/bt_pages/bt-marquee-vertical.css">
         <link rel="stylesheet" href="bt_css/bt_pages/bt-short-modal-slider.css">
+        <link rel="stylesheet" href="bt_css/bt_pages/bt-multi-popup-slider.css">
 
         <!-- Main Visual Gallery -->
         <script src="bt_js/bt-gallery.js" defer></script>
@@ -316,6 +317,69 @@
             </div>
         </div>
 
+        <!-- 멀티팝업 마크업 적용-->
+        <div class="multi-popup-position">
+            <section class="multi-popup">
+                <div class="multi-popup-gallery">
+                    <div class="viewport">
+                        <div class="track">
+                            <div class="slide slide01">
+                                <a href="https://bt-day.github.io/btday-library/index.html" target="_blank"
+                                    class="multi-popup-link">
+                                    <img src="/component/multi-popup-slider/img/pop01.png" alt="멀티 팝업 슬라이더 배너 1">
+                                </a>
+                            </div>
+
+                            <div class="slide slide02">
+                                <a href="https://bt-day.github.io/btday-library/index.html" target="_blank"
+                                    class="multi-popup-link">
+                                    <img src="/component/multi-popup-slider/img/pop02.png" alt="멀티 팝업 슬라이더 배너 2">
+                                </a>
+                            </div>
+
+                            <div class="slide slide03">
+                                <a href="https://bt-day.github.io/btday-library/index.html" target="_blank"
+                                    class="multi-popup-link" aria-label="프로모션 상세 페이지 보기">
+                                    <video muted loop playsinline preload="metadata">
+                                        <source src="/component/multi-popup-slider/video/pop0mv.remuxed.mp4"
+                                            type="video/mp4">
+                                    </video>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="multi-popup-gallery-inner">
+                        <button type="button" class="multi-popup-prev" aria-label="이전 배너">
+                            <img src="/component/multi-popup-slider/img/circle-chevron-left.svg" alt="" />
+                        </button>
+                        <button type="button" class="multi-popup-next" aria-label="다음 배너">
+                            <img src="/component/multi-popup-slider/img/circle-chevron-right.svg" alt="" />
+                        </button>
+
+                        <div class="pagination">
+                            <button type="button" class="is-active" aria-label="첫 번째 배너 보기" aria-current="true">
+                                <span class="progress-fill"></span>
+                            </button>
+
+                            <button type="button" aria-label="두 번째 배너 보기">
+                                <span class="progress-fill"></span>
+                            </button>
+
+                            <button type="button" aria-label="세 번째 배너 보기">
+                                <span class="progress-fill"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="close-btn-ms">
+                    <div class="day-close-btn">
+                        <input type="checkbox" id="multi-popup-today">
+                        <label for="multi-popup-today">오늘 하루 열지 않기</label>
+                    </div>
+                    <button type="button" class="multi-popup-close">닫기</button>
+                </div>
+            </section>
+        </div>
 
         <script src="bt_js/bt-header.js"></script>
         <script src="bt_js/bt-mobile-nav.js"></script>
@@ -329,6 +393,10 @@
         <script src="bt_js/bt-short-modal-slider.js"></script>
         <script src="bt_js/bt-marquee-horizontal.js"></script>
         <script src="bt_js/bt-showcase-horizontal.js"></script>
+
+        <!-- Multi Popup Slider JS -->
+        <script src="bt_js/bt-multi-popup-slider.js" defer></script>
+
 
     </body>
 
