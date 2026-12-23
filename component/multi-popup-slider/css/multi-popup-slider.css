@@ -192,8 +192,10 @@ input[type="radio"] {
 
 .multi-popup-position {
     position: fixed;
-    top: 120px;
-    left: 180px;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+
     z-index: 9999;
     width: min(448px, calc(100% - 80px));
     pointer-events: none;

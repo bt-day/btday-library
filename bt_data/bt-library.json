@@ -159,6 +159,7 @@
             "category": "components",
             "subcategory": "modal-popup",
             "title": "Modal & Popup",
+            "sourceStatus": "ready",
             "description": "기본형, 확장형",
             "symbol": "M",
             "cardHeading": "모달 & 팝업",
@@ -524,6 +525,19 @@
             "version": "",
             "status": "planned",
             "url": ""
+        },
+        {
+            "id": "modal-multi-popup",
+            "category": "components",
+            "subcategory": "modal-popup",
+            "variant": "Multi popup",
+            "title": "Multi popup Modal",
+            "sourceStatus": "ready",
+            "description": "A multi-banner popup with image and video slides, progress indicators, and cookie-based visibility control.",
+            "thumbnail": "",
+            "version": "",
+            "status": "planned",
+            "url": "com-multi-popup.html"
         },
         {
             "id": "modal-basic",

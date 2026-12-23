@@ -155,7 +155,7 @@
 }
 
 .title-state-icon {
-    width: min(100%, 640px);
+    width: min(100%, 900px);
     padding-inline: 40px;
 
     display: flex;
@@ -671,7 +671,7 @@
     }
 }
 
-@media (max-width:640px) {
+@media (max-width:880px) {
     .title-state-icon {
         flex-wrap: wrap;
     }
