@@ -1,0 +1,132 @@
+/* */
+
+/* Form 요소 공통 초기화 */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+/* Button 기본 스타일 초기화 */
+button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+/* Checkbox, Radio 기본 여백 초기화 */
+input[type="checkbox"],
+input[type="radio"] {
+    margin: 0;
+}
+
+
+.basic-popup {
+    width: min(100%, 380px);
+    margin-inline: auto;
+    height: auto;
+    border: 1px solid #dddddd;
+    border-radius: 24px;
+    padding-block: 24px;
+    background-color: #fff;
+
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.basic-popup-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.basic-popup-popup-img {
+    position: relative;
+    width: min(calc(100% - 30px), 320px);
+    height: auto;
+    aspect-ratio: 320 / 299;
+
+    margin-inline: auto;
+    background-color: #CEE2FE;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.basic-popup-controll-group {
+    width: min(calc(100% - 40px), 320px);
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.basic-popup-day-cotroll {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.basic-popup-day-cotroll label {
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.basic-popup-close {
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+
+.basic-popup-position {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+
+    z-index: 9999;
+    width: min(380px, calc(100% - 80px));
+    pointer-events: none;
+}
+
+.basic-popup-position.is-closed {
+    display: none;
+}
+
+.basic-popup {
+    pointer-events: auto;
+}
+
+.basic-popup-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+
+/* 미디어 쿼리 분기 */
+@media (max-width: 640px) {
+    .basic-popup-position {
+        top: 30%;
+        left: 50%;
+
+        width: calc(100% - 32px);
+        max-width: 380px;
+        transform: translate(-50%, -50%);
+    }
+}
+
+
+
+
+/* */
