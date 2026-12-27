@@ -1,0 +1,118 @@
+/* */
+
+.ts-wrap {
+    width: min(100%, 1200px);
+    margin-inline: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+header {
+    width: min(100%, 1200px);
+    margin-inline: auto;
+    height: 120px;
+    background-color: #f2f2f2;
+}
+
+main {
+    width: min(100%, 1200px);
+    margin-inline: auto;
+    height: 2400px;
+    background-color: #f9f9f9;
+}
+
+footer {
+    width: min(100%, 1200px);
+    margin-inline: auto;
+    height: 140px;
+    background-color: #1a1a1a;
+    color: #fff;
+}
+
+header,
+main,
+footer {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* 스크롤 탑 프로그래스 적용 */
+.bt-scroll-top-position {
+    position: fixed;
+    bottom: 40px;
+    right: 80px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s,
+        visibility 0.3s,
+        transform 0.3s;
+}
+
+.bt-scroll-top-position.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.bt-scroll-top {
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+}
+
+.bt-scroll-top-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.bt-scroll-top-track {
+    stroke: #dddddd;
+}
+
+.bt-scroll-top-progress {
+    stroke: url(#bt-scroll-top-gradient);
+    stroke-dasharray: 56.55;
+    stroke-dashoffset: 28.27;
+    transform: rotate(-90deg);
+    transform-origin: center;
+}
+
+.bt-scroll-top-arrow {
+    transform: scale(0.7);
+    transform-origin: center;
+    stroke: url(#bt-scroll-top-gradient);
+}
+
+.bt-scroll-top-track,
+.bt-scroll-top-progress {
+    stroke-width: 3;
+}
+
+
+@media (max-width: 640px) {
+    .bt-scroll-top-position {
+        bottom: 24px;
+        right: 16px;
+    }
+
+    .bt-scroll-top {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+
+
+/* */
