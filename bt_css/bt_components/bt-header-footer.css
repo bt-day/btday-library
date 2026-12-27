@@ -103,7 +103,7 @@ header nav>ul>li:has(> .sub-2depth):focus-within::after {
 
 .sub-2depth {
     position: absolute;
-    top: 30px;
+    top: 100%;
     padding: 16px;
     box-sizing: border-box;
     cursor: pointer;
